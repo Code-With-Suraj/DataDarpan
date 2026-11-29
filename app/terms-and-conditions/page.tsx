@@ -64,11 +64,12 @@ export default function TermsAndConditionsPage() {
               2. Defined Service Scope &amp; Subscription Plans
             </h2>
             <p>
-              Monthly subscription plans (MIS Starter, MIS Professional, and
-              Business Intelligence) cover a clearly agreed number of
-              standardized reports, defined data-processing schedules, and
-              scheduled review sessions. Services outside the agreed report cap,
-              ad-hoc structural redesigns, or new data-source integrations are
+              Monthly and annual subscription plans (MIS Starter, MIS Growth,
+              and MIS &amp; BI Premium) cover a clearly agreed number of
+              standardized reporting deliverables, agreed data sources,
+              scheduled reporting cycles, and defined revisions per cycle.
+              Services outside the agreed deliverable cap, unlimited ad-hoc
+              analysis, full data restructuring, or custom dashboard builds are
               quoted separately prior to execution.
             </p>
           </div>
@@ -79,18 +80,22 @@ export default function TermsAndConditionsPage() {
             </h2>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                Published monthly subscription fees are indicative base retainers
-                in Indian Rupees (INR). Final commercial terms are confirmed in
-                writing after reviewing data complexity.
+                Published subscription fees (₹2,999/month for MIS Starter,
+                ₹5,999/month for MIS Growth, and ₹9,999/month for MIS &amp; BI
+                Premium, or annual equivalents) are in Indian Rupees (INR).
+                Final scope is confirmed in writing prior to onboarding.
               </li>
               <li>
-                Initial onboarding, historical data cleanup, or custom dashboard
-                setup charges may apply and will be communicated upfront.
+                One-time onboarding and setup fees (₹999 for MIS Starter, ₹1,999
+                for MIS Growth, and ₹2,999 for MIS &amp; BI Premium, unless
+                waived under an active Founding Client offer) cover initial data
+                structure review and setup work, and are non-refundable once the
+                agreed setup work has commenced.
               </li>
               <li>
-                One-time project engagements (such as Excel VBA, Google Apps
-                Script, or standalone Power BI builds) are priced per written
-                proposal.
+                One-time project engagements (such as Excel dashboards, VBA,
+                Google Sheets automation, or standalone Power BI builds) are
+                priced per written proposal based on project scope.
               </li>
               <li>GST is extra, where applicable under Indian tax regulations.</li>
             </ul>

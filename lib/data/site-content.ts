@@ -37,16 +37,38 @@ export interface IndustryItem {
 }
 
 export interface PricingTier {
-  id: string;
+  id: 'mis-starter' | 'mis-growth' | 'mis-bi-premium';
   name: string;
+  badge: string;
   audience: string;
-  priceInr: string;
+  monthlyPriceInr: string;
+  monthlyPriceNumeric: number;
+  annualPriceInr: string;
+  annualPriceNumeric: number;
+  annualMonthlyEquivalentInr: string;
+  annualSavingsInr: string;
+  setupFeeInr: string;
   cadence: string;
   reportLimit: string;
   featured?: boolean;
   summary: string;
   features: string[];
-  scopeNote: string;
+  idealFor: string;
+  ctaLabel: string;
+  serviceQuery: string;
+  cadenceQuery: string;
+}
+
+export interface ComparisonRow {
+  feature: string;
+  starter: string;
+  growth: string;
+  premium: string;
+}
+
+export interface OneTimeServiceItem {
+  name: string;
+  startingPrice: string;
   serviceQuery: string;
 }
 
@@ -511,74 +533,343 @@ export const INDUSTRIES: IndustryItem[] = [
   },
 ];
 
+export const PRICING_VALUE_POINTS = [
+  'No full-time MIS hiring required',
+  'Structured business reporting',
+  'Better sales and inventory visibility',
+  'Data-driven decisions',
+  'Affordable for growing businesses',
+  'Flexible reporting solutions',
+];
+
+export const FOUNDING_CLIENT_OFFER = {
+  headline: 'Founding Client Program',
+  supportingText:
+    "We're onboarding our first 3 businesses with waived onboarding fees.",
+  highlights: [
+    'First 3 clients only',
+    'Initial setup fee waived',
+    'Standard monthly package pricing applies',
+    'Priority onboarding',
+    'Limited availability',
+  ],
+  ctaLabel: 'Claim Your Founding Client Slot',
+  ctaHref:
+    '/contact?plan=Founding%20Client%20Program%20(Setup%20Fee%20Waived)&service=MIS%20Reporting&cadence=Weekly%20%26%20Monthly%20MIS#enquiry-form',
+};
+
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'mis-starter',
     name: 'MIS Starter',
-    audience: 'For small businesses establishing regular MIS discipline',
-    priceInr: '₹4,999',
-    cadence: '/month',
-    reportLimit: 'Up to 5 standardized reports',
+    badge: 'ENTRY PLAN',
+    audience: 'For small shops, traders & service providers organizing their data',
+    monthlyPriceInr: '₹2,999',
+    monthlyPriceNumeric: 2999,
+    annualPriceInr: '₹30,590',
+    annualPriceNumeric: 30590,
+    annualMonthlyEquivalentInr: '₹2,549',
+    annualSavingsInr: '₹5,398',
+    setupFeeInr: '₹999',
+    cadence: '/ Month',
+    reportLimit: 'Up to 3 standardized reporting deliverables',
     summary:
-      'Structured weekly data processing and essential monthly management summaries delivered cleanly in Excel or Google Sheets.',
+      'For small businesses that need clear, organized business reports without complicated systems.',
     features: [
-      'Up to 5 standardized reports',
-      'Weekly data processing',
-      'Monthly MIS summary',
-      'Excel/Google Sheets dashboard',
-      'Monthly review',
+      'Up to 3 standardized reporting deliverables',
+      'Monthly MIS reporting',
+      '1 agreed data source',
+      'Basic Excel reporting',
+      'Sales, expenses, or performance summary',
+      'Basic charts and KPIs',
+      '1 revision per reporting cycle',
+      'Reports delivered through email or WhatsApp',
     ],
-    scopeNote: 'Defined report templates & agreed weekly data cut-off schedule.',
+    idealFor:
+      'Small shops, businesses, traders, and service providers starting to organize their business data.',
+    ctaLabel: 'Get Started',
+    serviceQuery: 'MIS Reporting',
+    cadenceQuery: 'Monthly Management Reporting',
+  },
+  {
+    id: 'mis-growth',
+    name: 'MIS Growth',
+    badge: 'RECOMMENDED',
+    audience: 'For distributors, wholesalers & growing businesses',
+    monthlyPriceInr: '₹5,999',
+    monthlyPriceNumeric: 5999,
+    annualPriceInr: '₹61,190',
+    annualPriceNumeric: 61190,
+    annualMonthlyEquivalentInr: '₹5,099',
+    annualSavingsInr: '₹10,798',
+    setupFeeInr: '₹1,999',
+    cadence: '/ Month',
+    reportLimit: 'Up to 5 standardized reporting deliverables',
+    featured: true,
+    summary:
+      'For growing businesses that need regular performance monitoring and better visibility into operations.',
+    features: [
+      'Up to 5 standardized reporting deliverables',
+      'Weekly MIS reporting',
+      'Sales and inventory analysis',
+      'Data consolidation from up to 2 agreed data sources',
+      'KPI dashboard',
+      'Monthly comparison and trend analysis',
+      'Business performance summary',
+      '2 revisions per reporting cycle',
+    ],
+    idealFor:
+      'Distributors, wholesalers, manufacturers, growing businesses, and companies that need regular performance insights.',
+    ctaLabel: 'Choose Growth',
+    serviceQuery: 'Multiple Services',
+    cadenceQuery: 'Weekly & Monthly MIS',
+  },
+  {
+    id: 'mis-bi-premium',
+    name: 'MIS & BI Premium',
+    badge: 'ADVANCED ANALYTICS',
+    audience: 'For multi-department & established organizations',
+    monthlyPriceInr: '₹9,999',
+    monthlyPriceNumeric: 9999,
+    annualPriceInr: '₹101,990',
+    annualPriceNumeric: 101990,
+    annualMonthlyEquivalentInr: '₹8,499',
+    annualSavingsInr: '₹17,998',
+    setupFeeInr: '₹2,999',
+    cadence: '/ Month',
+    reportLimit: 'Up to 8 agreed reporting deliverables',
+    summary:
+      'For established businesses that need deeper analysis, better visibility, and advanced business intelligence.',
+    features: [
+      'Up to 8 agreed reporting deliverables',
+      'Weekly reporting cycle',
+      'Advanced sales and inventory analytics',
+      'Data consolidation from up to 3 agreed data sources',
+      'Interactive dashboards',
+      'KPI and variance analysis',
+      'Monthly management insights',
+      'Power BI dashboard support, subject to agreed scope',
+      'Priority support during defined business hours',
+    ],
+    idealFor:
+      'Multi-department businesses, growing organizations, and companies requiring more advanced analytics.',
+    ctaLabel: 'Discuss Your Requirements',
+    serviceQuery: 'Power BI',
+    cadenceQuery: 'Weekly & Monthly MIS',
+  },
+];
+
+export const SETUP_FEES_CONFIG = {
+  heading: 'One-Time Onboarding & Setup',
+  tiers: [
+    { plan: 'MIS Starter', fee: '₹999' },
+    { plan: 'MIS Growth', fee: '₹1,999' },
+    { plan: 'MIS & BI Premium', fee: '₹2,999' },
+  ],
+  inclusions: [
+    'Initial data structure review',
+    'Reporting format setup',
+    'KPI definitions',
+    'Initial dashboard configuration',
+    'Basic data validation',
+  ],
+  note: 'Additional data cleaning, historical data restructuring, custom automation, complex integrations, and requirements outside the agreed scope may be quoted separately.',
+};
+
+export const PRICING_COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    feature: 'Reporting deliverables',
+    starter: '3',
+    growth: '5',
+    premium: '8',
+  },
+  {
+    feature: 'Reporting frequency',
+    starter: 'Monthly',
+    growth: 'Weekly',
+    premium: 'Weekly',
+  },
+  {
+    feature: 'Data sources',
+    starter: '1',
+    growth: 'Up to 2',
+    premium: 'Up to 3',
+  },
+  {
+    feature: 'Sales analysis',
+    starter: 'Basic',
+    growth: 'Detailed',
+    premium: 'Advanced',
+  },
+  {
+    feature: 'Inventory analysis',
+    starter: 'Basic, where applicable',
+    growth: 'Included',
+    premium: 'Advanced',
+  },
+  {
+    feature: 'KPI dashboard',
+    starter: 'Basic',
+    growth: 'Included',
+    premium: 'Advanced',
+  },
+  {
+    feature: 'Trend analysis',
+    starter: 'Basic',
+    growth: 'Included',
+    premium: 'Advanced',
+  },
+  {
+    feature: 'Management insights',
+    starter: 'Monthly summary',
+    growth: 'Performance summary',
+    premium: 'Advanced insights',
+  },
+  {
+    feature: 'Power BI support',
+    starter: 'Additional',
+    growth: 'Additional / subject to scope',
+    premium: 'Subject to agreed scope',
+  },
+  {
+    feature: 'Revisions',
+    starter: '1',
+    growth: '2',
+    premium: 'Defined scope',
+  },
+  {
+    feature: 'Support',
+    starter: 'Standard',
+    growth: 'Standard',
+    premium: 'Priority within defined hours',
+  },
+];
+
+export const ONE_TIME_SERVICES: OneTimeServiceItem[] = [
+  {
+    name: 'Excel MIS Report Setup',
+    startingPrice: '₹1,999 onwards',
     serviceQuery: 'MIS Reporting',
   },
   {
-    id: 'mis-professional',
-    name: 'MIS Professional',
-    audience: 'For growing SMBs needing sales, stock & weekly executive tracking',
-    priceInr: '₹8,999',
-    cadence: '/month',
-    reportLimit: 'Up to 10 standardized reports',
-    featured: true,
-    summary:
-      'Comprehensive outsourced MIS covering scheduled operational reporting, automated dashboards, and weekly performance summaries.',
-    features: [
-      'Up to 10 standardized reports',
-      'Agreed scheduled reporting',
-      'Sales and inventory MIS',
-      'Automated dashboards',
-      'Weekly performance summary',
-      'Monthly management review',
-    ],
-    scopeNote: 'Includes scheduled operational refreshes within agreed report scope.',
-    serviceQuery: 'Multiple Services',
+    name: 'Advanced Excel Dashboard',
+    startingPrice: '₹2,999 onwards',
+    serviceQuery: 'Data Analytics',
   },
   {
-    id: 'business-intelligence',
-    name: 'Business Intelligence',
-    audience: 'For leadership teams adopting Power BI & deeper analytics',
-    priceInr: '₹14,999',
-    cadence: '/month',
-    reportLimit: 'Up to 15 standardized reports',
-    summary:
-      'Full outsourced MIS and Power BI solution combining automated data consolidation, interactive dashboards, and weekly management insights.',
-    features: [
-      'Up to 15 standardized reports',
-      'Power BI dashboard',
-      'Automated data consolidation',
-      'Advanced business analysis',
-      'Weekly insights',
-      'Monthly review',
-    ],
-    scopeNote: 'Power BI workspace setup & custom data modeling scoped during onboarding.',
+    name: 'Data Cleaning & Consolidation',
+    startingPrice: '₹1,499 onwards',
+    serviceQuery: 'Data Analytics',
+  },
+  {
+    name: 'Excel Automation',
+    startingPrice: '₹3,499 onwards',
+    serviceQuery: 'Automation',
+  },
+  {
+    name: 'VBA Automation',
+    startingPrice: '₹4,999 onwards',
+    serviceQuery: 'Automation',
+  },
+  {
+    name: 'Google Sheets Automation',
+    startingPrice: '₹3,999 onwards',
+    serviceQuery: 'Automation',
+  },
+  {
+    name: 'Power BI Dashboard',
+    startingPrice: '₹5,999 onwards',
+    serviceQuery: 'Power BI',
+  },
+  {
+    name: 'Sales MIS System',
+    startingPrice: '₹4,999 onwards',
+    serviceQuery: 'MIS Reporting',
+  },
+  {
+    name: 'Inventory MIS System',
+    startingPrice: '₹5,999 onwards',
+    serviceQuery: 'MIS Reporting',
+  },
+  {
+    name: 'Custom Business Dashboard',
+    startingPrice: '₹4,999 onwards',
     serviceQuery: 'Power BI',
   },
 ];
 
+export const SCOPE_LIMITATIONS = {
+  included: [
+    'Agreed reporting deliverables',
+    'Agreed data sources',
+    'Scheduled reporting',
+    'Standard data validation',
+    'Defined dashboard maintenance, where included',
+    'Defined revisions',
+  ],
+  notIncluded: [
+    'Unlimited reports',
+    'Unlimited ad-hoc analysis',
+    'Unlimited data sources',
+    'Full data restructuring',
+    'New dashboard development',
+    'Daily on-demand reporting',
+    'Custom software development',
+    'Unlimited revisions',
+    'Full-time analyst availability',
+  ],
+  disclaimer:
+    'All packages are based on agreed reporting requirements, data availability, workload, and reporting frequency. Additional requirements or work outside the agreed scope will be quoted separately before execution.',
+};
+
+export const PRICING_FAQS: FaqItem[] = [
+  {
+    question: 'Do I need to hire a full-time MIS executive?',
+    answer:
+      'No. DataDarpan helps businesses outsource reporting and analytics requirements without immediately hiring a dedicated MIS team.',
+  },
+  {
+    question: 'What data do I need to provide?',
+    answer:
+      'You can share data from Excel files, Google Sheets, or other agreed formats. Data availability and compatibility will be evaluated during onboarding.',
+  },
+  {
+    question: 'Can you create custom reports?',
+    answer:
+      'Yes. Custom reports, dashboards, automation, and analytics requirements can be discussed and quoted based on scope.',
+  },
+  {
+    question: 'Can I upgrade my plan later?',
+    answer:
+      'Yes. Businesses can upgrade when their reporting and analytics requirements grow.',
+  },
+  {
+    question: 'Are Power BI dashboards included in every plan?',
+    answer:
+      'No. Power BI and advanced dashboard requirements are included only when explicitly mentioned in the package or agreed separately.',
+  },
+  {
+    question: 'Is the setup fee refundable?',
+    answer:
+      'Setup fees cover onboarding and initial configuration work and are non-refundable once the agreed setup work has commenced. Final terms are clearly shared before payment.',
+  },
+  {
+    question: 'Do you offer one-time projects?',
+    answer:
+      'Yes. Excel dashboards, reporting systems, automation, Power BI dashboards, and custom MIS solutions are available as one-time projects.',
+  },
+  {
+    question: 'How do I get started?',
+    answer:
+      'Book an introductory consultation. We will understand your business, data, reporting requirements, and recommend the appropriate plan.',
+  },
+];
+
 export const PRICING_NOTES = [
-  'One-time project pricing available on request (e.g., standalone Excel VBA automation, Google Sheets workflow, or Power BI dashboard build).',
-  'Custom solutions available for multi-entity businesses or specialized ERP data pipelines.',
-  'Initial setup and data-structuring charges may apply depending on existing file complexity.',
-  'Each monthly subscription follows a clearly defined service scope, report count, and data-submission schedule.',
+  'Initial one-time onboarding & setup fees apply separately: ₹999 (MIS Starter), ₹1,999 (MIS Growth), and ₹2,999 (MIS & BI Premium) — waived for the first 3 clients under the Founding Client Program.',
+  'Annual billing saves approximately 15% compared to paying monthly across 12 months.',
+  'One-time projects (Excel dashboards, VBA, Google Sheets automation, and Power BI builds) start from ₹1,499 onwards depending on scope.',
+  'All subscription packages follow clearly defined deliverables, data sources, revision limits, and reporting schedules.',
   'GST extra, where applicable.',
 ];
 
@@ -654,7 +945,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What is included in monthly subscription plans?',
     answer:
-      'Monthly plans include a clearly defined number of standardized reports (up to 5, 10, or 15 depending on the plan), scheduled data processing, Excel/Google Sheets or Power BI dashboards, periodic performance summaries, and a monthly management review. Custom add-ons and one-time projects are scoped separately.',
+      'Monthly plans include a clearly defined number of standardized reporting deliverables (up to 3, 5, or 8 depending on the plan), agreed data sources, scheduled reporting, standard data validation, and defined revisions per cycle. Custom add-ons and one-time projects are scoped separately.',
   },
   {
     question: 'How do you protect confidential business data?',
@@ -666,6 +957,18 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       'Book a free consultation through our Contact page or reach out via WhatsApp. We will review your current reporting process, understand your business goals, and recommend a clear monthly plan or one-time project scope.',
   },
+];
+
+export const ENQUIRY_PLAN_OPTIONS = [
+  'MIS Starter — ₹2,999/month',
+  'MIS Starter — ₹30,590/year (Annual)',
+  'MIS Growth — ₹5,999/month',
+  'MIS Growth — ₹61,190/year (Annual)',
+  'MIS & BI Premium — ₹9,999/month',
+  'MIS & BI Premium — ₹101,990/year (Annual)',
+  'Founding Client Program (Setup Fee Waived)',
+  'One-Time Project — Custom Quote',
+  'Not Sure Yet — Help Me Choose',
 ];
 
 export const ENQUIRY_INDUSTRY_OPTIONS = [

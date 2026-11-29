@@ -16,16 +16,22 @@ interface PageMetadataOptions {
 export const PRIMARY_SEO_KEYWORDS = [
   'Outsourced MIS Services India',
   'Outsourced MIS Services',
+  'MIS Reporting Services Pricing',
   'MIS Reporting Services India',
   'Outsourced MIS Department for SMEs',
-  'MIS Services for Small Businesses',
+  'MIS Services for Small Businesses in India',
+  'Business Reporting Services for SMEs',
+  'Excel Reporting Services',
+  'Excel Automation Services',
   'Excel VBA Automation Services India',
   'Google Sheets Apps Script Automation',
-  'Power BI Dashboard Development India',
-  'Business Data Analytics Consulting',
-  'Inventory MIS Reporting',
+  'Power BI Dashboard Development',
+  'MIS Dashboard Services',
+  'Sales MIS Reporting',
+  'Inventory Analytics',
+  'Business Analytics Services',
+  'Data Analysis Services',
   'Tally MIS Reporting Services',
-  'Business Intelligence Consulting India',
   'DataDarpan',
   'Suraj Automation',
 ];
@@ -170,12 +176,6 @@ export function buildProfessionalServiceJsonLd() {
   const phoneDisplay =
     config.businessPhone || formatWhatsAppDisplay(config.whatsappNumber);
 
-  const numericPrices: Record<string, string> = {
-    'mis-starter': '4999',
-    'mis-professional': '8999',
-    'business-intelligence': '14999',
-  };
-
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -191,7 +191,7 @@ export function buildProfessionalServiceJsonLd() {
       '@type': 'Country',
       name: 'India',
     },
-    priceRange: '₹4,999 - ₹14,999/month',
+    priceRange: '₹2,999 - ₹9,999/month',
     serviceType: CORE_SERVICES.map((s) => s.title),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -201,7 +201,7 @@ export function buildProfessionalServiceJsonLd() {
         name: tier.name,
         description: `${tier.summary} Includes: ${tier.features.join(', ')}.`,
         priceCurrency: 'INR',
-        price: numericPrices[tier.id] ?? '4999',
+        price: String(tier.monthlyPriceNumeric),
         url: `${config.siteUrl}/pricing`,
         availability: 'https://schema.org/InStock',
       })),

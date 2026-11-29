@@ -15,6 +15,7 @@ import {
   ENQUIRY_INDUSTRY_OPTIONS,
   ENQUIRY_SERVICE_OPTIONS,
   ENQUIRY_CADENCE_OPTIONS,
+  ENQUIRY_PLAN_OPTIONS,
 } from '@/lib/data/site-content';
 
 interface EnquiryResponse {
@@ -32,6 +33,7 @@ export function EnquiryForm() {
   const initialPlan = searchParams.get('plan') || '';
   const initialServiceParam = searchParams.get('service') || '';
   const initialIndustryParam = searchParams.get('industry') || '';
+  const initialCadenceParam = searchParams.get('cadence') || '';
 
   const [fullName, setFullName] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -47,7 +49,11 @@ export function EnquiryForm() {
       ? initialServiceParam
       : ''
   );
-  const [monthlyRequirement, setMonthlyRequirement] = useState('');
+  const [monthlyRequirement, setMonthlyRequirement] = useState(() =>
+    ENQUIRY_CADENCE_OPTIONS.includes(initialCadenceParam)
+      ? initialCadenceParam
+      : ''
+  );
   const [message, setMessage] = useState('');
   const [selectedPlan, setSelectedPlan] = useState(initialPlan);
   const [website, setWebsite] = useState(''); // Honeypot
@@ -58,6 +64,11 @@ export function EnquiryForm() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<EnquiryResponse | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const planSelectOptions =
+    selectedPlan && !ENQUIRY_PLAN_OPTIONS.includes(selectedPlan)
+      ? [selectedPlan, ...ENQUIRY_PLAN_OPTIONS]
+      : ENQUIRY_PLAN_OPTIONS;
 
   function validateClient(): Record<string, string> {
     const errors: Record<string, string> = {};
@@ -439,28 +450,50 @@ export function EnquiryForm() {
         </FormField>
       </div>
 
-      <FormField
-        id="monthlyRequirement"
-        label="Monthly Reporting Requirement"
-        required
-        error={fieldErrors.monthlyRequirement}
-      >
-        <select
-          id="monthlyRequirement"
-          name="monthlyRequirement"
-          required
-          value={monthlyRequirement}
-          onChange={(e) => setMonthlyRequirement(e.target.value)}
-          className={inputClass(Boolean(fieldErrors.monthlyRequirement))}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <FormField
+          id="selectedPlan"
+          label="Interested Package / Project"
         >
-          <option value="">Select Reporting Cadence / Scope</option>
-          {ENQUIRY_CADENCE_OPTIONS.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
-      </FormField>
+          <select
+            id="selectedPlan"
+            name="selectedPlan"
+            value={selectedPlan}
+            onChange={(e) => setSelectedPlan(e.target.value)}
+            className={inputClass(false)}
+          >
+            <option value="">Select a Package (Optional)</option>
+            {planSelectOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </FormField>
+
+        <FormField
+          id="monthlyRequirement"
+          label="Monthly Reporting Requirement"
+          required
+          error={fieldErrors.monthlyRequirement}
+        >
+          <select
+            id="monthlyRequirement"
+            name="monthlyRequirement"
+            required
+            value={monthlyRequirement}
+            onChange={(e) => setMonthlyRequirement(e.target.value)}
+            className={inputClass(Boolean(fieldErrors.monthlyRequirement))}
+          >
+            <option value="">Select Reporting Cadence / Scope</option>
+            {ENQUIRY_CADENCE_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </FormField>
+      </div>
 
       <FormField
         id="message"

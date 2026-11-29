@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
     const serviceRequired = cleanText(body.serviceRequired, 80);
     const monthlyRequirement = cleanText(body.monthlyRequirement, 100);
     const message = cleanText(body.message, 1500);
-    const selectedPlan = cleanText(body.selectedPlan, 80);
+    const selectedPlan = cleanText(body.selectedPlan, 140);
 
     const fieldErrors: Record<string, string> = {};
 

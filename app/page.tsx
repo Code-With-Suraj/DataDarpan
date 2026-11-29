@@ -23,6 +23,10 @@ import { HERO_WORKSPACE_IMAGE, INDUSTRY_IMAGES } from '@/lib/images';
 import { ServiceVisualPreview } from '@/components/ServiceVisualPreview';
 import { SampleDashboards } from '@/components/SampleDashboards';
 import { PricingCards } from '@/components/PricingCards';
+import {
+  FoundingClientBanner,
+  OnboardingSetupSection,
+} from '@/components/PricingSections';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCtaBand } from '@/components/FinalCtaBand';
 import { JsonLd } from '@/components/JsonLd';
@@ -497,30 +501,43 @@ export default function HomePage() {
 
       {/* SECTION 8: PRICING */}
       <section id="pricing" className="py-16 sm:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-[#2563EB]">
-                Transparent Monthly Subscriptions
+                MIS Reporting &amp; Business Analytics Pricing
               </p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#10233F]">
-                Clear Plans Built Around Your Reporting Scope
+                Better Business Decisions. Without Hiring a Full MIS Team.
               </h2>
               <p className="mt-4 text-base text-[#475569] leading-relaxed">
-                Start with a monthly outsourced MIS retainer or request a
-                one-time automation or Power BI dashboard build.
+                Affordable outsourced MIS, business reporting, dashboards, and
+                analytics services for Indian businesses — starting at ₹2,999/month.
               </p>
             </div>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap"
-            >
-              <span>View Full Plan Comparison</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-5 shrink-0">
+              <Link
+                href="/pricing#comparison"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap"
+              >
+                <span>Compare All Plans</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/pricing#one-time-services"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#10233F] hover:text-[#2563EB] whitespace-nowrap"
+              >
+                <span>One-Time Projects</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          <PricingCards />
+          <FoundingClientBanner />
+
+          <PricingCards showFootnotes={false} showBillingToggle />
+
+          <OnboardingSetupSection />
         </div>
       </section>
 

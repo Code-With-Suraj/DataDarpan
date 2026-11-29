@@ -4,6 +4,7 @@ import {
   CORE_SERVICES,
   INDUSTRIES,
   PRICING_TIERS,
+  ONE_TIME_SERVICES,
 } from '@/lib/data/site-content';
 
 export async function GET() {
@@ -31,12 +32,13 @@ export async function GET() {
         `- [${s.title} (${s.category})](${base}/services/${s.slug}): ${s.description} Key deliverables: ${s.services.join(', ')}.`
     ),
     ``,
-    `## Monthly Subscription Pricing (INR, GST extra where applicable)`,
+    `## Monthly & Annual Subscription Pricing (INR, GST extra where applicable)`,
     ...PRICING_TIERS.map(
       (p) =>
-        `- [${p.name} — ${p.priceInr}${p.cadence}](${base}/pricing): ${p.reportLimit}. ${p.features.join('; ')}.`
+        `- [${p.name} — ${p.monthlyPriceInr}/month or ${p.annualPriceInr}/year (Setup: ${p.setupFeeInr})](${base}/pricing): ${p.reportLimit}. ${p.features.join('; ')}.`
     ),
-    `- One-Time Projects & Custom Solutions: Available on request (Excel VBA, Google Sheets / Apps Script workflows, Power BI dashboard builds). Initial setup charges may apply.`,
+    `- Founding Client Program: First 3 businesses onboarded with initial setup fee waived (standard monthly package pricing applies).`,
+    `- One-Time Projects (Starting Prices): ${ONE_TIME_SERVICES.map((s) => `${s.name} (${s.startingPrice})`).join(', ')}.`,
     ``,
     `## Industries Served in India`,
     ...INDUSTRIES.map(

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import type { FaqItem } from '@/lib/data/site-content';
 
 interface FaqAccordionProps {
@@ -40,24 +39,22 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               />
             </button>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="px-2 sm:px-4 pb-5 pt-0.5 text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
-                    {item.answer}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                isOpen
+                  ? 'grid-rows-[1fr] opacity-100'
+                  : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-2 sm:px-4 pb-5 pt-0.5 text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
+                  {item.answer}
+                </div>
+              </div>
+            </div>
           </div>
         );
       })}
