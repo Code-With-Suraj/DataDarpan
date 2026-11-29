@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   ChevronRight,
@@ -6,6 +7,7 @@ import {
   Layers,
   Workflow,
   CheckCircle2,
+  MessageCircle,
 } from 'lucide-react';
 import {
   HOW_IT_WORKS_STEPS,
@@ -13,16 +15,27 @@ import {
 } from '@/lib/data/site-content';
 import { FinalCtaBand } from '@/components/FinalCtaBand';
 import { JsonLd } from '@/components/JsonLd';
-import { buildPageMetadata, buildBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  buildBreadcrumbJsonLd,
+  buildFounderJsonLd,
+} from '@/lib/seo';
+import { getSiteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export const metadata = buildPageMetadata({
   title: 'About DataDarpan — Your Outsourced MIS & BI Partner | Suraj Automation',
   description:
-    'Learn how DataDarpan (A Suraj Automation Brand) serves as an external MIS department and business intelligence partner for growing Indian businesses.',
+    'Learn how DataDarpan (A Suraj Automation Brand), founded by Suraj Singh, serves as an external MIS department and business intelligence partner for growing Indian businesses.',
   path: '/about',
 });
 
 export default function AboutPage() {
+  const config = getSiteConfig();
+  const founderWhatsappUrl = buildWhatsAppUrl(
+    config.whatsappNumber,
+    'Hello Suraj, I visited the DataDarpan About page and would like to discuss outsourced MIS and automation for our business.'
+  );
+
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about' },
@@ -31,6 +44,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumb} />
+      <JsonLd data={buildFounderJsonLd()} />
 
       {/* Deep Navy Hero */}
       <section className="relative bg-[#10233F] text-white overflow-hidden">
@@ -136,8 +150,111 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Founder Spotlight */}
+      <section className="py-16 sm:py-24 bg-[#F7F9FC] border-t border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-5">
+              <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                <div className="relative aspect-[3/4] w-full bg-[#10233F]">
+                  <Image
+                    src="/assets/aistudio/supplysarthi1_4626646a.jpeg"
+                    alt="Suraj Singh — MIS Executive, Data Analyst, and Founder of Suraj Automation at his workspace"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="px-5 py-4 bg-white border-t border-slate-200">
+                  <p className="font-[family-name:var(--font-display)] text-base font-bold text-[#10233F]">
+                    Suraj Singh
+                  </p>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    MIS Executive &amp; Data Analyst · Founder, Suraj Automation
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <p className="text-xs font-semibold text-[#2563EB]">
+                  Leadership · Founder&apos;s Note
+                </p>
+                <h2 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#10233F]">
+                  Practical Systems. Clear Reporting. Built for Indian SMBs.
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-base text-[#475569] leading-relaxed">
+                <p>
+                  DataDarpan was created under{' '}
+                  <strong className="font-semibold text-[#10233F]">
+                    Suraj Automation
+                  </strong>{' '}
+                  by{' '}
+                  <strong className="font-semibold text-[#10233F]">
+                    Suraj Singh
+                  </strong>
+                  , an MIS Executive and Data Analyst focused on turning
+                  repetitive manual spreadsheet work into dependable, automated
+                  business reporting systems.
+                </p>
+                <p>
+                  Guided by a straightforward operating principle —{' '}
+                  <strong className="font-semibold text-[#10233F]">
+                    Automate. Simplify. Scale.
+                  </strong>{' '}
+                  — every DataDarpan engagement prioritizes practical systems
+                  that fit naturally into how Indian business owners and
+                  operations teams already work across Excel, Google Sheets,
+                  Apps Script, and Power BI.
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-200">
+                <p className="text-xs font-semibold text-[#10233F]">
+                  Core Practice Focus
+                </p>
+                <p className="mt-2 text-sm text-[#475569]">
+                  Outsourced MIS Reporting · Data Analysis · Google Sheets &amp;
+                  Apps Script · Excel VBA Automation · Power BI Dashboards
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
+                >
+                  <span>Book Free Consultation</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
+                {founderWhatsappUrl && (
+                  <a
+                    href={founderWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#10233F] hover:border-[#14B8A6] hover:bg-slate-50 transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle
+                      className="h-4 w-4 text-[#14B8A6]"
+                      aria-hidden="true"
+                    />
+                    <span>Connect on WhatsApp</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Operating Principles */}
-      <section className="py-16 sm:py-24 bg-[#F7F9FC] border-y border-slate-200">
+      <section className="py-16 sm:py-24 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold text-[#2563EB]">

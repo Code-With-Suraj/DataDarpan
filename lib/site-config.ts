@@ -29,11 +29,24 @@ function cleanEnvValue(value: string | undefined): string | null {
   return trimmed;
 }
 
+const DEFAULT_WHATSAPP_NUMBER = '919355337839';
+
 export function sanitizeWhatsAppDigits(raw: string | null | undefined): string | null {
   if (!raw) return null;
   const digits = raw.replace(/\D/g, '');
-  if (digits.length < 10 || digits.length > 15) return null;
+  if (digits.length === 10) {
+    return `91${digits}`;
+  }
+  if (digits.length < 11 || digits.length > 15) return null;
   return digits;
+}
+
+export function formatWhatsAppDisplay(digits: string | null): string | null {
+  if (!digits) return null;
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  }
+  return `+${digits}`;
 }
 
 export function isValidHttpUrl(raw: string | null | undefined): string | null {
@@ -55,10 +68,11 @@ export function getSiteConfig(): SiteConfig {
     isValidHttpUrl(cleanEnvValue(process.env.APP_URL)) ||
     'https://datadarpan.in';
 
-  const whatsappDigits = sanitizeWhatsAppDigits(
-    cleanEnvValue(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ||
-      cleanEnvValue(process.env.WHATSAPP_NUMBER)
-  );
+  const whatsappDigits =
+    sanitizeWhatsAppDigits(
+      cleanEnvValue(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ||
+        cleanEnvValue(process.env.WHATSAPP_NUMBER)
+    ) || DEFAULT_WHATSAPP_NUMBER;
 
   return {
     brandName: 'DataDarpan',

@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import { getSiteConfig } from './site-config';
+import { getSiteConfig, formatWhatsAppDisplay } from './site-config';
+import {
+  CORE_SERVICES,
+  PRICING_TIERS,
+  HOW_IT_WORKS_STEPS,
+} from './data/site-content';
 
 interface PageMetadataOptions {
   title: string;
@@ -9,16 +14,20 @@ interface PageMetadataOptions {
 }
 
 export const PRIMARY_SEO_KEYWORDS = [
+  'Outsourced MIS Services India',
   'Outsourced MIS Services',
-  'MIS Reporting Services',
-  'Outsourced MIS Department',
+  'MIS Reporting Services India',
+  'Outsourced MIS Department for SMEs',
   'MIS Services for Small Businesses',
-  'Excel Automation Services',
-  'Power BI Dashboard Development',
-  'Business Data Analytics',
+  'Excel VBA Automation Services India',
+  'Google Sheets Apps Script Automation',
+  'Power BI Dashboard Development India',
+  'Business Data Analytics Consulting',
   'Inventory MIS Reporting',
-  'Data Management Services',
-  'Business Intelligence Consulting',
+  'Tally MIS Reporting Services',
+  'Business Intelligence Consulting India',
+  'DataDarpan',
+  'Suraj Automation',
 ];
 
 export function buildPageMetadata({
@@ -28,7 +37,8 @@ export function buildPageMetadata({
   keywords = [],
 }: PageMetadataOptions): Metadata {
   const config = getSiteConfig();
-  const normalizedPath = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
+  const normalizedPath =
+    path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
   const canonicalUrl = `${config.siteUrl}${normalizedPath}`;
 
   return {
@@ -54,6 +64,52 @@ export function buildPageMetadata({
   };
 }
 
+export function buildWebsiteJsonLd() {
+  const config = getSiteConfig();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${config.siteUrl}/#website`,
+    url: config.siteUrl,
+    name: config.brandName,
+    alternateName: 'DataDarpan — Outsourced MIS & Business Intelligence',
+    description:
+      'Outsourced MIS reporting, business data analytics, Excel & Google Sheets automation, and Power BI dashboard development for Indian SMBs.',
+    inLanguage: 'en-IN',
+    publisher: {
+      '@id': `${config.siteUrl}/#organization`,
+    },
+  };
+}
+
+export function buildFounderJsonLd() {
+  const config = getSiteConfig();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${config.siteUrl}/about#founder`,
+    name: 'Suraj Singh',
+    jobTitle: 'Founder, MIS Executive & Data Analyst',
+    description:
+      'Founder of Suraj Automation and DataDarpan, specializing in outsourced MIS reporting, Google Sheets & Apps Script automation, Excel VBA workflows, data analytics, and Power BI dashboards for Indian SMBs.',
+    image: `${config.siteUrl}/assets/aistudio/supplysarthi1_4626646a.jpeg`,
+    url: `${config.siteUrl}/about`,
+    worksFor: {
+      '@id': `${config.siteUrl}/#organization`,
+    },
+    knowsAbout: [
+      'Management Information Systems (MIS)',
+      'Business Intelligence',
+      'Power BI Dashboard Development',
+      'Excel VBA Automation',
+      'Google Sheets Automation',
+      'Google Apps Script',
+      'Business Data Analytics',
+      'Inventory & Receivables Reporting',
+    ],
+  };
+}
+
 export function buildOrganizationJsonLd() {
   const config = getSiteConfig();
   const sameAs = [
@@ -61,14 +117,21 @@ export function buildOrganizationJsonLd() {
     config.socialLinks.instagram,
     config.socialLinks.youtube,
   ].filter(Boolean) as string[];
+  const phoneDisplay =
+    config.businessPhone || formatWhatsAppDisplay(config.whatsappNumber);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${config.siteUrl}/#organization`,
     name: config.brandName,
+    alternateName: ['DataDarpan MIS', 'DataDarpan Business Intelligence'],
     description:
       'DataDarpan is an outsourced MIS reporting, data analytics, workflow automation, and Power BI business intelligence partner for growing businesses in India. A Suraj Automation Brand.',
     url: config.siteUrl,
+    founder: {
+      '@id': `${config.siteUrl}/about#founder`,
+    },
     parentOrganization: {
       '@type': 'Organization',
       name: 'Suraj Automation',
@@ -77,31 +140,92 @@ export function buildOrganizationJsonLd() {
       '@type': 'Country',
       name: 'India',
     },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+      ...(phoneDisplay ? { telephone: phoneDisplay } : {}),
+      ...(config.businessEmail ? { email: config.businessEmail } : {}),
+      url: `${config.siteUrl}/contact`,
+    },
+    knowsAbout: [
+      'Outsourced MIS Reporting',
+      'Daily Sales MIS',
+      'Inventory MIS',
+      'Outstanding & Receivables Ageing Reports',
+      'Business Data Analytics',
+      'Excel VBA Automation',
+      'Google Sheets & Apps Script Automation',
+      'Power BI Dashboard Development',
+    ],
     ...(sameAs.length > 0 ? { sameAs } : {}),
     ...(config.businessEmail ? { email: config.businessEmail } : {}),
-    ...(config.businessPhone ? { telephone: config.businessPhone } : {}),
+    ...(phoneDisplay ? { telephone: phoneDisplay } : {}),
   };
 }
 
 export function buildProfessionalServiceJsonLd() {
   const config = getSiteConfig();
+  const phoneDisplay =
+    config.businessPhone || formatWhatsAppDisplay(config.whatsappNumber);
+
+  const numericPrices: Record<string, string> = {
+    'mis-starter': '4999',
+    'mis-professional': '8999',
+    'business-intelligence': '14999',
+  };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': `${config.siteUrl}/#service`,
     name: `${config.brandName} — Outsourced MIS & Business Intelligence`,
     description:
       'Outsourced MIS reporting, business data analytics, Excel & Google Sheets automation, and Power BI dashboard development for Indian SMEs.',
     url: config.siteUrl,
-    areaServed: 'India',
+    provider: {
+      '@id': `${config.siteUrl}/#organization`,
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'India',
+    },
     priceRange: '₹4,999 - ₹14,999/month',
-    serviceType: [
-      'Outsourced MIS Reporting',
-      'Business Data Analytics',
-      'Excel & Google Sheets Workflow Automation',
-      'Power BI Dashboard Development',
-    ],
+    serviceType: CORE_SERVICES.map((s) => s.title),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'DataDarpan Monthly Outsourced MIS & BI Subscriptions',
+      itemListElement: PRICING_TIERS.map((tier) => ({
+        '@type': 'Offer',
+        name: tier.name,
+        description: `${tier.summary} Includes: ${tier.features.join(', ')}.`,
+        priceCurrency: 'INR',
+        price: numericPrices[tier.id] ?? '4999',
+        url: `${config.siteUrl}/pricing`,
+        availability: 'https://schema.org/InStock',
+      })),
+    },
     ...(config.businessEmail ? { email: config.businessEmail } : {}),
-    ...(config.businessPhone ? { telephone: config.businessPhone } : {}),
+    ...(phoneDisplay ? { telephone: phoneDisplay } : {}),
+  };
+}
+
+export function buildHowToJsonLd() {
+  const config = getSiteConfig();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Outsource Your Business MIS Reporting to DataDarpan',
+    description:
+      'A structured four-step onboarding workflow to move from scattered spreadsheets to automated MIS reporting and Power BI dashboards.',
+    step: HOW_IT_WORKS_STEPS.map((item, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: item.title,
+      text: `${item.description} ${item.detail}`,
+      url: `${config.siteUrl}/#how-it-works`,
+    })),
   };
 }
 
@@ -120,9 +244,7 @@ export function buildServiceJsonLd(params: {
     description: params.description,
     url: `${config.siteUrl}${params.path}`,
     provider: {
-      '@type': 'Organization',
-      name: config.brandName,
-      url: config.siteUrl,
+      '@id': `${config.siteUrl}/#organization`,
     },
     areaServed: {
       '@type': 'Country',

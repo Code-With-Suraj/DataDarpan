@@ -4,7 +4,11 @@ import {
   ENQUIRY_SERVICE_OPTIONS,
   ENQUIRY_CADENCE_OPTIONS,
 } from '@/lib/data/site-content';
-import { buildWhatsAppUrl, sanitizeWhatsAppDigits } from '@/lib/site-config';
+import {
+  buildWhatsAppUrl,
+  getSiteConfig,
+  sanitizeWhatsAppDigits,
+} from '@/lib/site-config';
 
 interface EnquiryPayload {
   fullName?: unknown;
@@ -184,9 +188,10 @@ export async function POST(req: NextRequest) {
       `Details: ${message}`,
     ].join('\n');
 
-    const configuredWhatsApp = sanitizeWhatsAppDigits(
-      process.env.WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
-    );
+    const configuredWhatsApp =
+      sanitizeWhatsAppDigits(
+        process.env.WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+      ) || getSiteConfig().whatsappNumber;
     const whatsappUrl = buildWhatsAppUrl(configuredWhatsApp, formattedSummary);
 
     // Optional server-side webhook forwarder (e.g. Google Apps Script / Make / Zapier)

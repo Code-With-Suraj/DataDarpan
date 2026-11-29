@@ -134,7 +134,19 @@ export function EnquiryForm() {
       }
 
       setFieldErrors({});
-      setResult(data as EnquiryResponse);
+      const enquiryResult = data as EnquiryResponse;
+      setResult(enquiryResult);
+
+      // Immediately launch WhatsApp in a new tab with the validated enquiry message
+      if (enquiryResult.whatsappUrl && enquiryResult.whatsappUrl.startsWith('https://wa.me/')) {
+        const anchor = document.createElement('a');
+        anchor.href = enquiryResult.whatsappUrl;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+      }
     } catch {
       setFormError(
         'Network error while validating your enquiry. Please check your connection and retry.'
@@ -177,30 +189,24 @@ export function EnquiryForm() {
         className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6"
       >
         <div className="flex items-start gap-3">
-          {result.whatsappConfigured ? (
-            <CheckCircle2
-              className="h-6 w-6 text-emerald-600 shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          ) : (
-            <AlertCircle
-              className="h-6 w-6 text-amber-600 shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-          )}
+          <CheckCircle2
+            className="h-6 w-6 text-emerald-600 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
           <div>
             <p className="font-mono text-xs text-[#64748B] tabular-nums">
               Reference: {result.referenceId}
             </p>
             <h3 className="mt-1 text-xl font-bold text-[#10233F]">
-              {result.whatsappConfigured
-                ? 'Enquiry Validated — Ready to Send on WhatsApp'
-                : 'Enquiry Validated — WhatsApp Number Pending Setup'}
+              Enquiry Ready — Opening WhatsApp (+91 93553 37839)
             </h3>
             <p className="mt-2 text-sm text-[#475569] leading-relaxed">
-              {result.whatsappConfigured
-                ? 'Your details have been verified. Click the button below to open WhatsApp with your structured enquiry pre-filled for the DataDarpan team.'
-                : 'Your enquiry details passed server validation, but the business WhatsApp number environment variable (WHATSAPP_NUMBER) is not configured in this deployment yet. Copy the structured summary below or configure WHATSAPP_NUMBER to enable one-click WhatsApp dispatch.'}
+              Your enquiry has been verified and formatted for WhatsApp. If
+              WhatsApp did not open automatically in a new tab, click{' '}
+              <strong className="font-semibold text-[#10233F]">
+                Send Enquiry via WhatsApp
+              </strong>{' '}
+              below to send your message directly.
             </p>
             {result.webhookDelivered && (
               <p className="mt-2 text-xs font-medium text-emerald-700">

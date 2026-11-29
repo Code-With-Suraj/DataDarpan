@@ -12,7 +12,11 @@ import {
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { JsonLd } from '@/components/JsonLd';
 import { buildPageMetadata, buildBreadcrumbJsonLd } from '@/lib/seo';
-import { getSiteConfig, buildWhatsAppUrl } from '@/lib/site-config';
+import {
+  getSiteConfig,
+  buildWhatsAppUrl,
+  formatWhatsAppDisplay,
+} from '@/lib/site-config';
 
 export const metadata = buildPageMetadata({
   title: 'Contact DataDarpan — Book a Free MIS & Power BI Consultation',
@@ -23,6 +27,7 @@ export const metadata = buildPageMetadata({
 
 export default function ContactPage() {
   const config = getSiteConfig();
+  const whatsappDisplay = formatWhatsAppDisplay(config.whatsappNumber);
   const directWhatsappUrl = buildWhatsAppUrl(
     config.whatsappNumber,
     'Hello DataDarpan team, I would like to book a consultation for outsourced MIS and Business Intelligence services.'
@@ -113,6 +118,28 @@ export default function ContactPage() {
                       <p className="mt-0.5">{config.officeLocation}</p>
                     </div>
                   </li>
+
+                  {whatsappDisplay && directWhatsappUrl && (
+                    <li className="flex items-start gap-3">
+                      <MessageCircle
+                        className="h-4.5 w-4.5 text-[#14B8A6] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold text-[#64748B]">
+                          WhatsApp Business
+                        </p>
+                        <a
+                          href={directWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-0.5 block font-mono tabular-nums hover:text-[#2563EB] transition-colors"
+                        >
+                          {whatsappDisplay}
+                        </a>
+                      </div>
+                    </li>
+                  )}
 
                   {config.businessEmail && (
                     <li className="flex items-start gap-3">

@@ -12,6 +12,8 @@ import { JsonLd } from '@/components/JsonLd';
 import {
   buildOrganizationJsonLd,
   buildProfessionalServiceJsonLd,
+  buildWebsiteJsonLd,
+  buildFounderJsonLd,
   PRIMARY_SEO_KEYWORDS,
 } from '@/lib/seo';
 import { getSiteConfig } from '@/lib/site-config';
@@ -38,6 +40,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteConfig = getSiteConfig();
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -66,7 +70,24 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification
+            ? { other: { 'msvalidate.01': bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -83,8 +104,10 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-white text-[#172B4D] antialiased selection:bg-[#2563EB]/15 selection:text-[#10233F]"
       >
+        <JsonLd data={buildWebsiteJsonLd()} />
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildProfessionalServiceJsonLd()} />
+        <JsonLd data={buildFounderJsonLd()} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

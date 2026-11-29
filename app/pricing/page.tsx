@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import { PricingCards } from '@/components/PricingCards';
+import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCtaBand } from '@/components/FinalCtaBand';
 import { JsonLd } from '@/components/JsonLd';
-import { buildPageMetadata, buildBreadcrumbJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+} from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'Outsourced MIS & Power BI Pricing Plans (INR) | DataDarpan',
@@ -57,6 +62,29 @@ const COMPARISON_ROWS = [
   },
 ];
 
+const PRICING_FAQS = [
+  {
+    question: 'How much do outsourced MIS services cost in India?',
+    answer:
+      'DataDarpan offers transparent monthly outsourced MIS plans in INR starting at ₹4,999/month (MIS Starter, up to 5 standardized reports), ₹8,999/month (MIS Professional, up to 10 reports), and ₹14,999/month (Business Intelligence with Power BI, up to 15 reports). GST is extra where applicable, and initial setup charges may apply based on data complexity.',
+  },
+  {
+    question: 'Can I start with a one-time Excel VBA, Google Sheets, or Power BI project?',
+    answer:
+      'Yes. One-time project pricing is available on request if you want a standalone Excel VBA automation, Google Sheets & Apps Script workflow, data cleanup, or custom Power BI dashboard build without committing to a monthly retainer.',
+  },
+  {
+    question: 'Are Microsoft Power BI licenses included in the monthly subscription?',
+    answer:
+      'DataDarpan designs, models, and maintains your Power BI (.pbix) dashboards and reporting workflows. Any required third-party Microsoft Power BI Pro or workspace licenses remain directly under your company account so you retain full ownership.',
+  },
+  {
+    question: 'How is the service scope defined before billing begins?',
+    answer:
+      'During your free consultation, we document the exact report list, data sources (such as Tally, ERP, Excel, or Google Sheets), submission cut-offs, and delivery schedule in a clear written scope before onboarding.',
+  },
+];
+
 export default function PricingPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -66,6 +94,7 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={breadcrumb} />
+      <JsonLd data={buildFaqJsonLd(PRICING_FAQS)} />
 
       {/* Deep Navy Hero */}
       <section className="relative bg-[#10233F] text-white overflow-hidden">
@@ -191,6 +220,21 @@ export default function PricingPage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Pricing FAQs */}
+      <section className="py-16 bg-[#F7F9FC] border-t border-slate-200">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <p className="text-xs font-semibold text-[#2563EB]">
+              Commercial Clarity
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#10233F]">
+              Pricing &amp; Onboarding Questions
+            </h2>
+          </div>
+          <FaqAccordion items={PRICING_FAQS} />
         </div>
       </section>
 

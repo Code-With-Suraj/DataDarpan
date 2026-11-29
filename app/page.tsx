@@ -26,7 +26,11 @@ import { PricingCards } from '@/components/PricingCards';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { FinalCtaBand } from '@/components/FinalCtaBand';
 import { JsonLd } from '@/components/JsonLd';
-import { buildPageMetadata, buildFaqJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+} from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'DataDarpan — Outsourced MIS & Business Intelligence Services in India',
@@ -48,6 +52,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
+      <JsonLd data={buildHowToJsonLd()} />
 
       {/* SECTION 1: DEEP NAVY HERO */}
       <section className="relative bg-[#10233F] text-white overflow-hidden">
@@ -314,7 +319,10 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 5: HOW IT WORKS */}
-      <section className="py-16 sm:py-24 bg-[#F7F9FC] border-y border-slate-200">
+      <section
+        id="how-it-works"
+        className="py-16 sm:py-24 bg-[#F7F9FC] border-y border-slate-200"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold text-[#2563EB]">
@@ -553,6 +561,50 @@ export default function HomePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* INDIAN BUSINESS DATA ECOSYSTEM & PAN-INDIA COVERAGE (SEO / AI SEARCH CLARITY) */}
+      <section className="py-14 bg-white border-b border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold text-[#2563EB]">
+                Works With Your Existing Stack
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-[#10233F]">
+                Seamless MIS Reporting From Tally, ERP &amp; Spreadsheets
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+                DataDarpan integrates with data exports from{' '}
+                <strong className="font-semibold text-[#10233F]">
+                  TallyPrime, Busy, Marg ERP, Zoho Books, Microsoft Excel,
+                  Google Sheets, and CSV/SQL extracts
+                </strong>{' '}
+                to deliver reconciled MIS reports, automated Apps Script &amp;
+                VBA workflows, and interactive Microsoft Power BI dashboards.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold text-[#2563EB]">
+                Pan-India Remote MIS Delivery
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-[#10233F]">
+                Serving Growing SMBs Across Major Indian Business Hubs
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Our structured remote MIS delivery supports manufacturing units,
+                distributors, contractors, retail brands, and logistics teams
+                across{' '}
+                <strong className="font-semibold text-[#10233F]">
+                  Delhi NCR, Mumbai, Pune, Ahmedabad, Surat, Bengaluru,
+                  Hyderabad, Chennai, Jaipur, Indore, and emerging industrial
+                  clusters nationwide
+                </strong>
+                .
+              </p>
+            </div>
           </div>
         </div>
       </section>
