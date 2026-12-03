@@ -10,7 +10,7 @@ export function FloatingWhatsApp() {
   );
 
   const sharedClasses =
-    'fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#10233F] border border-[#14B8A6]/40 px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-[#163056] hover:border-[#14B8A6] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14B8A6]';
+    'fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#10233F] border border-[#14B8A6]/40 px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-[#163056] hover:border-[#14B8A6] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14B8A6] print:hidden';
 
   if (whatsappUrl) {
     return (

@@ -8,11 +8,12 @@ import {
   Workflow,
   CheckCircle2,
   MessageCircle,
+  Target,
 } from 'lucide-react';
 import {
-  HOW_IT_WORKS_STEPS,
   WHY_DATADARPAN_POINTS,
 } from '@/lib/data/site-content';
+import { EightStageWorkflowSection } from '@/components/BusinessModelSections';
 import { FinalCtaBand } from '@/components/FinalCtaBand';
 import { JsonLd } from '@/components/JsonLd';
 import {
@@ -23,9 +24,10 @@ import {
 import { getSiteConfig, buildWhatsAppUrl } from '@/lib/site-config';
 
 export const metadata = buildPageMetadata({
-  title: 'About DataDarpan — Your Outsourced MIS & BI Partner | Suraj Automation',
+  title:
+    'About DataDarpan — Your External MIS & Business Intelligence Department | Suraj Automation',
   description:
-    'Learn how DataDarpan (A Suraj Automation Brand), founded by Suraj Singh, serves as an external MIS department and business intelligence partner for growing Indian businesses.',
+    'Learn how DataDarpan (A Suraj Automation Brand), founded by Suraj Singh, serves as an external MIS & Business Intelligence department for Indian manufacturers, distributors, and SMBs.',
   path: '/about',
 });
 
@@ -33,7 +35,7 @@ export default function AboutPage() {
   const config = getSiteConfig();
   const founderWhatsappUrl = buildWhatsAppUrl(
     config.whatsappNumber,
-    'Hello Suraj, I visited the DataDarpan About page and would like to discuss outsourced MIS and automation for our business.'
+    'Hello Suraj, I visited the DataDarpan About page and would like to discuss outsourced MIS and Business Intelligence for our business.'
   );
 
   const breadcrumb = buildBreadcrumbJsonLd([
@@ -60,7 +62,10 @@ export default function AboutPage() {
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <ChevronRight
+              className="h-3.5 w-3.5 text-slate-500"
+              aria-hidden="true"
+            />
             <span className="text-[#14B8A6] font-medium">About Us</span>
           </nav>
 
@@ -69,50 +74,57 @@ export default function AboutPage() {
               About DataDarpan · A Suraj Automation Brand
             </p>
             <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-white">
-              Your Outsourced MIS &amp; Business Intelligence Partner
+              Your External MIS &amp; Business Intelligence Department
             </h1>
             <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              DataDarpan helps growing businesses in India simplify data
-              management, automate recurring MIS reporting, and make clearer
-              business decisions through structured reporting systems, practical
-              analytics, and Power BI solutions.
+              We collect your business data, organize it, automate recurring
+              reports, and deliver management-ready insights — helping Indian
+              SMBs, manufacturers, wholesalers, and distributors operate with
+              structured visibility without building an in-house MIS team.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Positioning & Suraj Automation Relationship */}
+      {/* Positioning & Long-Term Vision */}
       <section className="py-16 sm:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-5">
               <p className="text-xs font-semibold text-[#2563EB]">
-                Who We Are
+                Who We Are &amp; Where We Are Headed
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#10233F]">
-                An External MIS Department Built for Growing Indian Enterprises
+                Built as a Managed MIS Function — Not Freelance Spreadsheets or
+                a Generic Agency
               </h2>
               <p className="text-base text-[#475569] leading-relaxed">
-                Many small and mid-sized companies reach a stage where daily
-                transactions across billing, inventory, purchases, and
-                collections outgrow ad-hoc spreadsheets. Hiring, training, and
-                retaining a dedicated in-house MIS team takes significant time
-                and overhead — yet operating without reliable numbers slows down
-                critical decisions.
+                Many Indian manufacturers, distributors, and mid-sized companies
+                reach a point where daily billing, production, inventory, and
+                collections outgrow manual sheets. Hiring, training, and
+                retaining a complete in-house MIS team is expensive — while
+                relying on a single reporting employee creates fragility whenever
+                that person leaves.
               </p>
               <p className="text-base text-[#475569] leading-relaxed">
-                DataDarpan bridges that gap. We become your external MIS and
-                Business Intelligence partner, taking ownership of structuring
-                your raw operational data, automating repetitive spreadsheet
-                workflows, and delivering management-ready reports and
-                dashboards on an agreed schedule.
+                DataDarpan bridges that gap as your{' '}
+                <strong className="font-semibold text-[#10233F]">
+                  External MIS &amp; Business Intelligence Department
+                </strong>
+                . We do not replace your Tally, Busy, Marg ERP, Zoho Books, or
+                accounting systems; we convert your existing operational data
+                into organized reports, automated workflows, and interactive
+                Power BI dashboards.
               </p>
               <p className="text-base text-[#475569] leading-relaxed">
-                Operating as <strong className="font-semibold text-[#10233F]">A Suraj Automation Brand</strong>,
-                DataDarpan combines deep workflow-automation engineering with
-                business-first management reporting — focused on clear outcomes
-                for Managing Directors, business owners, finance heads, and
-                operations managers.
+                Operating as{' '}
+                <strong className="font-semibold text-[#10233F]">
+                  A Suraj Automation Brand
+                </strong>
+                , our long-term vision is to build a trained MIS operations team
+                capable of serving 50+ businesses across India through
+                standardized reporting workflows, automation, and centralized
+                quality control.
               </p>
             </div>
 
@@ -127,22 +139,40 @@ export default function AboutPage() {
                 <p className="mt-3 text-sm text-[#475569] leading-relaxed">
                   <em>Darpan</em> means mirror. Our purpose is to give business
                   leaders an accurate, timely, and uncluttered reflection of
-                  their operations — sales momentum, inventory health,
-                  receivables ageing, and margin performance — without technical
-                  noise.
+                  their operations — sales momentum, production output, COGS,
+                  inventory ageing, and receivables — without technical noise.
                 </p>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-sm font-bold text-[#10233F]">
-                  <ShieldCheck className="h-5 w-5 text-[#14B8A6]" aria-hidden="true" />
+                  <Target
+                    className="h-5 w-5 text-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                  <span>Long-Term Company Vision</span>
+                </div>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  Establishing a professional outsourced MIS &amp; Business
+                  Intelligence company in India backed by standardized
+                  playbooks, human quality verification, and a hybrid remote +
+                  on-site delivery model.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
+                <div className="flex items-center gap-2.5 text-sm font-bold text-[#10233F]">
+                  <ShieldCheck
+                    className="h-5 w-5 text-[#14B8A6]"
+                    aria-hidden="true"
+                  />
                   <span>Data Confidentiality &amp; Governance</span>
                 </div>
                 <p className="text-sm text-[#475569] leading-relaxed">
-                  Financial and operational records are sensitive assets. We
-                  work with structured file-access boundaries, dedicated client
-                  folders, human verification prior to report delivery, and
-                  mutual NDA commitments upon onboarding.
+                  Client data always remains client-owned. We enforce structured
+                  access boundaries, logically separated client workspaces,
+                  human reconciliation checks before delivery, and mutual NDAs
+                  upon onboarding.
                 </p>
               </div>
             </div>
@@ -159,7 +189,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[3/4] w-full bg-[#10233F]">
                   <Image
                     src="/assets/aistudio/supplysarthi1_4626646a.jpeg"
-                    alt="Suraj Singh — MIS Executive, Data Analyst, and Founder of Suraj Automation at his workspace"
+                    alt="Suraj Singh — MIS Executive, Data Analyst, and Founder of Suraj Automation and DataDarpan"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -190,7 +220,7 @@ export default function AboutPage() {
 
               <div className="space-y-4 text-base text-[#475569] leading-relaxed">
                 <p>
-                  DataDarpan was created under{' '}
+                  DataDarpan was founded under{' '}
                   <strong className="font-semibold text-[#10233F]">
                     Suraj Automation
                   </strong>{' '}
@@ -208,9 +238,9 @@ export default function AboutPage() {
                     Automate. Simplify. Scale.
                   </strong>{' '}
                   — every DataDarpan engagement prioritizes practical systems
-                  that fit naturally into how Indian business owners and
-                  operations teams already work across Excel, Google Sheets,
-                  Apps Script, and Power BI.
+                  that integrate smoothly with how Indian business owners and
+                  operations teams already work across Tally, ERP exports,
+                  Excel, Google Sheets, Apps Script, and Power BI.
                 </p>
               </div>
 
@@ -219,17 +249,18 @@ export default function AboutPage() {
                   Core Practice Focus
                 </p>
                 <p className="mt-2 text-sm text-[#475569]">
-                  Outsourced MIS Reporting · Data Analysis · Google Sheets &amp;
-                  Apps Script · Excel VBA Automation · Power BI Dashboards
+                  Managed MIS Reporting · Business Intelligence &amp; Analytics
+                  · Data &amp; Workflow Automation · MIS Consulting &amp;
+                  Implementation
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
+                  href="/contact#enquiry-form"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
                 >
-                  <span>Book Free Consultation</span>
+                  <span>Book Free MIS Consultation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
 
@@ -238,13 +269,13 @@ export default function AboutPage() {
                     href={founderWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#10233F] hover:border-[#14B8A6] hover:bg-slate-50 transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#10233F] hover:border-[#14B8A6] hover:bg-slate-50 transition-colors whitespace-nowrap"
                   >
                     <MessageCircle
                       className="h-4 w-4 text-[#14B8A6]"
                       aria-hidden="true"
                     />
-                    <span>Connect on WhatsApp</span>
+                    <span>WhatsApp Us</span>
                   </a>
                 )}
               </div>
@@ -253,23 +284,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Operating Principles */}
+      {/* Eight Managed MIS Function Advantages */}
       <section className="py-16 sm:py-24 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold text-[#2563EB]">
-              How We Operate
+              Why Choose DataDarpan
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#10233F]">
-              Six Principles Behind Every Reporting Engagement
+              Not Just Reports. A Managed MIS Function.
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {WHY_DATADARPAN_POINTS.map((point) => (
               <div
                 key={point.title}
-                className="rounded-xl border border-slate-200 bg-white p-6"
+                className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6"
               >
                 <CheckCircle2
                   className="h-5 w-5 text-[#2563EB]"
@@ -287,73 +318,43 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4-Step Delivery Framework */}
-      <section className="py-16 sm:py-24 bg-white">
+      {/* 8-Stage Delivery Framework */}
+      <EightStageWorkflowSection />
+
+      {/* Compatibility & Engagement Strip */}
+      <section className="py-14 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold text-[#2563EB]">
-                Delivery Methodology
-              </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#10233F]">
-                From Scattered Files to Structured Management Clarity
-              </h2>
-            </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
-            >
-              <span>Explore Our 4 Service Pillars</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {HOW_IT_WORKS_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6"
-              >
-                <span className="font-mono text-xs font-bold text-[#2563EB] tabular-nums">
-                  STEP {item.step}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-[#10233F]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-[#172B4D] font-medium">
-                  {item.description}
-                </p>
-                <p className="mt-2 text-xs text-[#64748B] leading-relaxed">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 flex items-start gap-4">
-              <Layers className="h-5 w-5 text-[#14B8A6] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6 flex items-start gap-4">
+              <Layers
+                className="h-5 w-5 text-[#14B8A6] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
               <div>
                 <h3 className="text-base font-bold text-[#10233F]">
-                  Compatible With Your Existing Tools
+                  Compatible With Your Existing Accounting &amp; ERP Stack
                 </h3>
                 <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
-                  No forced ERP migration. We build reporting layers on top of
-                  Tally, Busy, Marg, Zoho, Excel workbooks, Google Sheets, and
-                  CSV exports your team already maintains.
+                  No forced ERP migration. We convert data from Tally, Busy,
+                  Marg ERP, Zoho Books, Excel workbooks, Google Sheets, and CSV
+                  exports your team already maintains into management-ready
+                  insights.
                 </p>
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 flex items-start gap-4">
-              <Workflow className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6 flex items-start gap-4">
+              <Workflow
+                className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
               <div>
                 <h3 className="text-base font-bold text-[#10233F]">
-                  Monthly Retainers or Focused Projects
+                  Remote-First Operations With On-Site Support
                 </h3>
                 <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
-                  Engage DataDarpan on a predictable monthly MIS subscription or
-                  begin with a scoped Excel VBA, Google Apps Script, or Power BI
-                  implementation project.
+                  Engage DataDarpan on a recurring monthly retainer from
+                  ₹4,999/month, scale to Enterprise MIS, or add standalone
+                  on-site MIS assessments and automation builds.
                 </p>
               </div>
             </div>

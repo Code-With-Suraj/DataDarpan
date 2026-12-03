@@ -91,9 +91,9 @@ export default function OpenGraphImage() {
           }}
         >
           <span style={{ color: '#14B8A6', fontWeight: 600 }}>
-            Monthly Plans Starting at ₹2,999/month
+            Monthly Plans Starting at ₹4,999/month
           </span>
-          <span>Your Business Data. Your Clearer Decisions.</span>
+          <span>External MIS &amp; Business Intelligence Department</span>
         </div>
       </div>
     ),

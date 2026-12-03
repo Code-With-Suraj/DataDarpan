@@ -15,23 +15,21 @@ interface PageMetadataOptions {
 
 export const PRIMARY_SEO_KEYWORDS = [
   'Outsourced MIS Services India',
-  'Outsourced MIS Services',
+  'MIS Reporting Services',
+  'Business Intelligence Services India',
+  'Outsourced MIS Department',
+  'MIS Services for Manufacturing Companies',
+  'Tally MIS Reporting',
+  'Inventory MIS Reporting',
+  'Manufacturing MIS Reports',
+  'Power BI Dashboard Services',
+  'Excel MIS Automation',
+  'Business Data Analytics',
+  'ERP Data Reporting',
   'MIS Reporting Services Pricing',
-  'MIS Reporting Services India',
-  'Outsourced MIS Department for SMEs',
-  'MIS Services for Small Businesses in India',
-  'Business Reporting Services for SMEs',
-  'Excel Reporting Services',
-  'Excel Automation Services',
   'Excel VBA Automation Services India',
   'Google Sheets Apps Script Automation',
-  'Power BI Dashboard Development',
-  'MIS Dashboard Services',
-  'Sales MIS Reporting',
-  'Inventory Analytics',
-  'Business Analytics Services',
-  'Data Analysis Services',
-  'Tally MIS Reporting Services',
+  'Wholesale & Distribution MIS Reporting',
   'DataDarpan',
   'Suraj Automation',
 ];
@@ -80,7 +78,7 @@ export function buildWebsiteJsonLd() {
     name: config.brandName,
     alternateName: 'DataDarpan — Outsourced MIS & Business Intelligence',
     description:
-      'Outsourced MIS reporting, business data analytics, Excel & Google Sheets automation, and Power BI dashboard development for Indian SMBs.',
+      'Outsourced MIS reporting, business data analytics, Excel & Google Sheets automation, and Power BI dashboard development for Indian SMBs, manufacturers, wholesalers, and distributors.',
     inLanguage: 'en-IN',
     publisher: {
       '@id': `${config.siteUrl}/#organization`,
@@ -112,6 +110,7 @@ export function buildFounderJsonLd() {
       'Google Apps Script',
       'Business Data Analytics',
       'Inventory & Receivables Reporting',
+      'Manufacturing & Distribution MIS',
     ],
   };
 }
@@ -133,7 +132,7 @@ export function buildOrganizationJsonLd() {
     name: config.brandName,
     alternateName: ['DataDarpan MIS', 'DataDarpan Business Intelligence'],
     description:
-      'DataDarpan is an outsourced MIS reporting, data analytics, workflow automation, and Power BI business intelligence partner for growing businesses in India. A Suraj Automation Brand.',
+      'DataDarpan is an External MIS & Business Intelligence Department for Indian SMBs, manufacturers, wholesalers, and distributors. A Suraj Automation Brand.',
     url: config.siteUrl,
     founder: {
       '@id': `${config.siteUrl}/about#founder`,
@@ -157,13 +156,15 @@ export function buildOrganizationJsonLd() {
     },
     knowsAbout: [
       'Outsourced MIS Reporting',
-      'Daily Sales MIS',
-      'Inventory MIS',
+      'Manufacturing MIS Reports',
+      'Tally MIS Reporting',
+      'Inventory MIS Reporting',
       'Outstanding & Receivables Ageing Reports',
       'Business Data Analytics',
-      'Excel VBA Automation',
+      'Excel MIS Automation',
       'Google Sheets & Apps Script Automation',
-      'Power BI Dashboard Development',
+      'Power BI Dashboard Services',
+      'ERP Data Reporting',
     ],
     ...(sameAs.length > 0 ? { sameAs } : {}),
     ...(config.businessEmail ? { email: config.businessEmail } : {}),
@@ -182,7 +183,7 @@ export function buildProfessionalServiceJsonLd() {
     '@id': `${config.siteUrl}/#service`,
     name: `${config.brandName} — Outsourced MIS & Business Intelligence`,
     description:
-      'Outsourced MIS reporting, business data analytics, Excel & Google Sheets automation, and Power BI dashboard development for Indian SMEs.',
+      'Outsourced MIS reporting, business data analytics, Excel & Google Sheets automation, and Power BI dashboard development for Indian SMBs, manufacturers, wholesalers, and distributors.',
     url: config.siteUrl,
     provider: {
       '@id': `${config.siteUrl}/#organization`,
@@ -191,7 +192,7 @@ export function buildProfessionalServiceJsonLd() {
       '@type': 'Country',
       name: 'India',
     },
-    priceRange: '₹2,999 - ₹9,999/month',
+    priceRange: '₹4,999 - ₹19,999/month (Enterprise Custom)',
     serviceType: CORE_SERVICES.map((s) => s.title),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -199,9 +200,11 @@ export function buildProfessionalServiceJsonLd() {
       itemListElement: PRICING_TIERS.map((tier) => ({
         '@type': 'Offer',
         name: tier.name,
-        description: `${tier.summary} Includes: ${tier.features.join(', ')}.`,
+        description: `${tier.summary} Onboarding: ${tier.onboardingFeeInr}. Includes: ${tier.features.join(', ')}.`,
         priceCurrency: 'INR',
-        price: String(tier.monthlyPriceNumeric),
+        ...(tier.monthlyPriceNumeric !== null
+          ? { price: String(tier.monthlyPriceNumeric) }
+          : {}),
         url: `${config.siteUrl}/pricing`,
         availability: 'https://schema.org/InStock',
       })),
@@ -216,14 +219,14 @@ export function buildHowToJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Outsource Your Business MIS Reporting to DataDarpan',
+    name: 'How DataDarpan Operates as Your External MIS Department',
     description:
-      'A structured four-step onboarding workflow to move from scattered spreadsheets to automated MIS reporting and Power BI dashboards.',
+      'An eight-stage structured MIS workflow taking Indian businesses from business discovery and ERP data structuring to automated recurring reports and management insights.',
     step: HOW_IT_WORKS_STEPS.map((item, idx) => ({
       '@type': 'HowToStep',
       position: idx + 1,
       name: item.title,
-      text: `${item.description} ${item.detail}`,
+      text: item.description,
       url: `${config.siteUrl}/#how-it-works`,
     })),
   };

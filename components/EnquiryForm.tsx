@@ -289,15 +289,18 @@ export function EnquiryForm() {
     >
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-[#10233F]">
-          Book Your Free MIS Consultation
+          {selectedPlan.toLowerCase().includes('health check')
+            ? 'Request Your Free MIS Health Check'
+            : 'Book Your Free MIS Consultation'}
         </h2>
         <p className="mt-1.5 text-sm text-[#64748B]">
-          Share your reporting goals below. After validation, your enquiry is
-          formatted for direct WhatsApp discussion with the DataDarpan team.
+          {selectedPlan.toLowerCase().includes('health check')
+            ? 'Our Free MIS Health Check is a focused discovery review of your current reports, data-source gaps, KPI visibility, and automation opportunities — with zero obligation.'
+            : 'Share your reporting goals below. After validation, your enquiry is formatted for direct WhatsApp discussion with the DataDarpan team.'}
         </p>
         {selectedPlan && (
           <p className="mt-2 text-xs font-semibold text-[#2563EB]">
-            Selected Plan Context: {selectedPlan}
+            Selected Context: {selectedPlan}
           </p>
         )}
       </div>

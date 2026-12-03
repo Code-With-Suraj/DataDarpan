@@ -81,11 +81,13 @@ export function getSiteConfig(): SiteConfig {
     supportingStatement: 'Your Outsourced MIS & Business Intelligence Partner.',
     siteUrl: siteUrl.replace(/\/$/, ''),
     whatsappNumber: whatsappDigits,
-    businessEmail: cleanEnvValue(process.env.NEXT_PUBLIC_BUSINESS_EMAIL),
+    businessEmail:
+      cleanEnvValue(process.env.NEXT_PUBLIC_BUSINESS_EMAIL) ||
+      'suraj.gasdeveloper@gmail.com',
     businessPhone: cleanEnvValue(process.env.NEXT_PUBLIC_BUSINESS_PHONE),
     officeLocation:
       cleanEnvValue(process.env.NEXT_PUBLIC_OFFICE_LOCATION) ||
-      'India · Remote & Pan-India MIS Delivery',
+      'Sorkha, Sector 115, Noida, UP · Pan-India Remote MIS Delivery',
     socialLinks: {
       linkedin: isValidHttpUrl(cleanEnvValue(process.env.NEXT_PUBLIC_LINKEDIN_URL)),
       instagram: isValidHttpUrl(cleanEnvValue(process.env.NEXT_PUBLIC_INSTAGRAM_URL)),

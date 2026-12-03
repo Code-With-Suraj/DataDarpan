@@ -68,9 +68,9 @@ export default function ContactPage() {
               Let&apos;s Discuss Your Business Reporting Needs
             </h1>
             <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              Submit your enquiry below to receive a structured consultation on
-              outsourced MIS reporting, Excel or Google Sheets automation, or
-              Power BI dashboard development.
+              Book a free MIS consultation or request a Free MIS Health Check to
+              review your current reports, identify data bottlenecks, and map
+              the right outsourced MIS, automation, or Power BI plan.
             </p>
           </div>
         </div>
@@ -101,7 +101,8 @@ export default function ContactPage() {
                     Business Contact Details
                   </h2>
                   <p className="mt-1 text-xs text-[#64748B]">
-                    Pan-India remote MIS delivery &amp; consultation
+                    Pan-India remote MIS operations · On-site assessment when
+                    required
                   </p>
                 </div>
 
@@ -224,15 +225,18 @@ export default function ContactPage() {
                 <ol className="space-y-2.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
                   <li>
                     <strong className="text-[#10233F]">01. Requirement Review:</strong>{' '}
-                    We review your enquiry and understand your current data sources.
+                    We review your enquiry and understand your Tally, ERP, Excel,
+                    or Google Sheets data sources.
                   </li>
                   <li>
-                    <strong className="text-[#10233F]">02. Discovery Call:</strong>{' '}
-                    A concise discussion covering report formats, frequency, and KPIs.
+                    <strong className="text-[#10233F]">02. Free MIS Health Check / Call:</strong>{' '}
+                    We identify reporting gaps, manual bottlenecks, and key KPI
+                    opportunities.
                   </li>
                   <li>
-                    <strong className="text-[#10233F]">03. Clear Proposal:</strong>{' '}
-                    You receive a transparent scope, timeline, and monthly or project fee.
+                    <strong className="text-[#10233F]">03. Clear Scope &amp; Proposal:</strong>{' '}
+                    You receive a transparent scope, reporting schedule,
+                    onboarding plan, and monthly or project fee.
                   </li>
                 </ol>
               </div>

@@ -3,10 +3,9 @@ import { ChevronRight } from 'lucide-react';
 import { PricingCards } from '@/components/PricingCards';
 import {
   PricingValueIntro,
-  FoundingClientBanner,
   OnboardingSetupSection,
   PricingComparisonTable,
-  OneTimeServicesSection,
+  AdditionalServicesSection,
   ScopeLimitationsSection,
 } from '@/components/PricingSections';
 import { FaqAccordion } from '@/components/FaqAccordion';
@@ -21,23 +20,21 @@ import {
 
 export const metadata = buildPageMetadata({
   title:
-    'MIS Reporting & Business Analytics Pricing (INR) | Outsourced MIS — DataDarpan',
+    'Outsourced MIS & Business Intelligence Pricing (INR) | DataDarpan India',
   description:
-    'Affordable outsourced MIS reporting, Excel dashboards, sales & inventory analytics, and Power BI services for Indian businesses. Plans from ₹2,999/month plus one-time projects.',
+    'Compare DataDarpan outsourced MIS packages in India: MIS Starter (₹4,999/month), MIS Growth (₹9,999/month), MIS & BI Premium (₹19,999/month), and Enterprise MIS, plus Tally/ERP integration, Power BI, VBA automation, and on-site assessment.',
   path: '/pricing',
   keywords: [
-    'MIS reporting services pricing',
-    'Outsourced MIS services',
-    'Excel reporting services',
-    'Business analytics services',
-    'MIS dashboard services',
-    'Power BI dashboard development',
-    'Data analysis services',
-    'Excel automation services',
-    'Inventory analytics',
-    'Sales MIS reporting',
-    'Business reporting services for SMEs',
-    'MIS services for small businesses in India',
+    'Outsourced MIS Services India',
+    'MIS Reporting Services',
+    'Business Intelligence Services India',
+    'Outsourced MIS Department',
+    'MIS Services for Manufacturing Companies',
+    'Tally MIS Reporting',
+    'Inventory MIS Reporting',
+    'Power BI Dashboard Services',
+    'Excel MIS Automation',
+    'ERP Data Reporting',
   ],
 });
 
@@ -75,16 +72,16 @@ export default function PricingPage() {
 
           <div className="max-w-3xl">
             <p className="text-xs font-semibold text-[#14B8A6] tracking-wide">
-              Outsourced MIS &amp; Analytics · Transparent INR Pricing
+              Outsourced MIS Department · Transparent INR Pricing
             </p>
             <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-white">
-              MIS Reporting &amp; Business Analytics Pricing
+              MIS Reporting &amp; Business Intelligence Pricing
             </h1>
             <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              Affordable outsourced MIS, business reporting, dashboards, and
-              analytics services for Indian businesses. Clear monthly packages
-              and one-time project options built around defined deliverables —
-              with no hidden scope.
+              Structured monthly MIS retainers from ₹4,999/month to multi-branch
+              Enterprise MIS, plus standalone Tally/ERP setup, Excel &amp; Apps
+              Script automation, Power BI dashboards, and on-site assessments.
+              All prices in INR; GST extra where applicable.
             </p>
 
             {/* Quick Section Jump Links */}
@@ -96,13 +93,13 @@ export default function PricingPage() {
                 href="#monthly-plans"
                 className="hover:text-[#14B8A6] transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-[#14B8A6]"
               >
-                Monthly Plans
+                Service Plans
               </a>
               <a
                 href="#setup-fees"
                 className="hover:text-[#14B8A6] transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-[#14B8A6]"
               >
-                Setup Fees
+                Onboarding Fees
               </a>
               <a
                 href="#comparison"
@@ -111,16 +108,16 @@ export default function PricingPage() {
                 Plan Comparison
               </a>
               <a
-                href="#one-time-services"
+                href="#additional-services"
                 className="hover:text-[#14B8A6] transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-[#14B8A6]"
               >
-                One-Time Projects
+                Additional Services
               </a>
               <a
                 href="#scope-limitations"
                 className="hover:text-[#14B8A6] transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-[#14B8A6]"
               >
-                Scope &amp; Terms
+                Scope &amp; Rules
               </a>
               <a
                 href="#pricing-faq"
@@ -133,7 +130,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Conversion Value Intro + Founding Offer + Monthly Subscription Cards + Setup Fees */}
+      {/* Conversion Value Intro + 4-Tier Commercial Packages + Onboarding Fees */}
       <section
         id="monthly-plans"
         className="py-14 sm:py-20 bg-[#F7F9FC] border-b border-slate-200"
@@ -144,28 +141,26 @@ export default function PricingPage() {
           <div className="space-y-6">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold text-[#2563EB]">
-                Monthly Outsourced MIS Packages
+                Proposed Commercial Packages
               </p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#10233F]">
-                MIS Reporting &amp; Business Analytics Pricing
+                Choose the Right Outsourced MIS Plan for Your Business
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-                Affordable outsourced MIS, Excel reporting services, sales MIS
-                reporting, inventory analytics, and business dashboard packages
-                for growing SMEs and small businesses in India.
+                Compare MIS Starter (₹4,999/month), MIS Growth (₹9,999/month —
+                Recommended), MIS &amp; BI Premium (₹19,999/month), and
+                Enterprise MIS for multi-branch and manufacturing organizations.
               </p>
             </div>
 
-            <FoundingClientBanner />
-
-            <PricingCards showFootnotes={false} showBillingToggle />
+            <PricingCards showRules />
           </div>
 
           <OnboardingSetupSection />
         </div>
       </section>
 
-      {/* Detailed Feature Comparison Table */}
+      {/* Detailed 4-Plan Comparison Table */}
       <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
@@ -173,11 +168,11 @@ export default function PricingPage() {
               Side-by-Side Comparison
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#10233F]">
-              Compare MIS Starter, MIS Growth &amp; MIS &amp; BI Premium
+              Compare Service Plans Across Deliverables &amp; Cadence
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
-              Review deliverables, reporting frequency, data source limits,
-              dashboard capabilities, and support levels across each package.
+              Evaluate report counts, data sources, Power BI support, review
+              cadence, on-site availability, and onboarding fees side by side.
             </p>
           </div>
 
@@ -185,10 +180,10 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* One-Time Services Section */}
+      {/* Additional Services Section */}
       <section className="py-16 sm:py-20 bg-[#F7F9FC] border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <OneTimeServicesSection />
+          <AdditionalServicesSection />
         </div>
       </section>
 
@@ -204,14 +199,14 @@ export default function PricingPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <p className="text-xs font-semibold text-[#2563EB]">
-              Pricing &amp; Onboarding Clarity
+              Commercial &amp; Operational Clarity
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#10233F]">
-              Frequently Asked Pricing Questions
+              Frequently Asked Questions
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#475569]">
-              Straight answers about outsourced MIS retainers, data formats,
-              Power BI dashboard development, setup fees, and one-time projects.
+              Straight answers on outsourced MIS retainers, Tally/ERP
+              integration, daily cycles, office visits, onboarding, and scaling.
             </p>
           </div>
           <FaqAccordion items={PRICING_FAQS} />
@@ -219,8 +214,8 @@ export default function PricingPage() {
       </section>
 
       <FinalCtaBand
-        heading="Not Sure Which MIS Package Fits Your Business?"
-        description="Book a quick introductory consultation. We will review your current Excel files, Tally or ERP exports, and reporting needs to recommend the right plan or one-time solution."
+        heading="Not Sure Which MIS Package Fits Your Operations?"
+        description="Book a Free MIS Consultation or request a Free MIS Health Check. We will assess your existing Tally/ERP exports, spreadsheets, and reporting priorities before recommending the right tier or enterprise scope."
       />
     </>
   );

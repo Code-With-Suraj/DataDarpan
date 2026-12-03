@@ -181,7 +181,7 @@ export function Header() {
             href="/contact"
             className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
           >
-            Book Free Consultation
+            Book Free MIS Consultation
           </Link>
 
           <button
@@ -300,7 +300,7 @@ export function Header() {
                 href="/contact"
                 className="flex w-full items-center justify-center rounded-md bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
               >
-                Book Free Consultation
+                Book Free MIS Consultation
               </Link>
             </div>
           </nav>
